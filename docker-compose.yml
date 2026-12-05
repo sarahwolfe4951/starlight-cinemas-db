@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:18
+    container_name: starlight_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-starlight_cinemas}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required in .env}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - starlight_pgdata:/var/lib/postgresql
+
+volumes:
+  starlight_pgdata:
